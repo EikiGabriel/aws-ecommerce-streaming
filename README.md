@@ -30,7 +30,7 @@ Pipeline de dados na AWS com ingestão batch e streaming de um e-commerce/pagame
 | Transações | Streaming | ShadowTraffic → Lambda Function URL → Kinesis Data Firehose → S3 `raw/` |
 | Cotação do dólar (PTAX) | Batch diário | EventBridge Scheduler → Lambda → API do BCB → S3 `raw/` |
 
-Processamento em Glue 5.0 (PySpark + Iceberg), catálogo no Glue Data Catalog, consultas no Athena e orquestração com Step Functions.
+Processamento em Glue 6.0 (PySpark + Iceberg), catálogo no Glue Data Catalog, consultas no Athena e orquestração com Step Functions.
 
 ## Como foi construído
 

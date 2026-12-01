@@ -37,7 +37,7 @@
 |---|---|
 | Geração de dados (ShadowTraffic) | ECS Fargate (task sob demanda) |
 | Ingestão PTAX e recebimento do streaming | Lambda |
-| Transformações PySpark | Glue 5.0 (inclusive o desenvolvimento) |
+| Transformações PySpark | Glue 6.0 (inclusive o desenvolvimento) |
 | Consultas | Athena |
 | Comandos de validação | CloudShell (grátis, dentro do console) |
 | Testes e lint | GitHub Actions |
@@ -50,7 +50,7 @@
 |---|---|---|
 | Região | `sa-east-1` — São Paulo (confira o seletor no canto superior direito **sempre**) | o erro mais comum no console é criar recurso na região errada |
 | Buckets | `aws-data-pipeline-data-<account_id>` (prefixos `raw/`, `silver/`, `gold/`, `quarantine/`, `dq_results/`, `_state/`) e `aws-data-pipeline-athena-<account_id>` | nomes únicos sem dados pessoais |
-| Formato de tabela | Apache Iceberg (Glue 5.0, parâmetro `--datalake-formats iceberg`) | gap a cobrir |
+| Formato de tabela | Apache Iceberg **v2** (Glue 6.0, parâmetro `--datalake-formats iceberg`, `format-version = 2`) | gap a cobrir; o Athena não lê Iceberg v3, padrão do Glue 6.0 |
 | Catálogo | Glue Data Catalog: `db_raw`, `db_silver`, `db_gold` | um database por camada |
 | ShadowTraffic | ECS Fargate (0,5 vCPU / 1 GB) na VPC default com IP público (sem NAT) | roda na AWS por centavos |
 | Credenciais do ShadowTraffic | **task role** só com `s3:PutObject` em `raw/*`; licença no Secrets Manager | substitui o usuário IAM com chave (**precisa do seu ok**) |
@@ -103,7 +103,7 @@ Em **todo** bloco: guia no console → validação → commit (Conventional Comm
 
 ### Bloco 4 — Silver (US$ 0,50–1,50)
 - [ ] Eu escrevo `silver_cadastros.py`, `silver_transacoes.py` e as funções puras com testes.
-- [ ] No console: role do Glue, job no Glue Studio (script editor), Glue 5.0, G.1X, 2 workers, timeout 10, retries 0, bookmarks, `--datalake-formats iceberg`; regras de Data Quality.
+- [ ] No console: role do Glue, job no Glue Studio (script editor), Glue 6.0 (Spark 4.1, ANSI ligado), G.1X, 2 workers, timeout 10, retries 0, bookmarks, `--datalake-formats iceberg`; regras de Data Quality.
 - [ ] Ver execução, logs e resultados de DQ no console.
 - **Pronto quando:** consulta no Athena mostra a silver sem duplicados e a quarentena com os inválidos.
 

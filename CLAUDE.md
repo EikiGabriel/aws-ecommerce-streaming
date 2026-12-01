@@ -26,7 +26,7 @@ Também é preparação para entrevista numa consultoria que usa Glue, Athena e 
 - Região: `sa-east-1` (São Paulo). Lembre o usuário de conferir o seletor de região.
 - **Antes de cada recurso cobrável:** diga o custo estimado e espere o "ok" (no Bloco 8, o mesmo vale para `terraform apply`).
 - Proibido sem aprovação explícita: MWAA, Redshift, EMR, MSK, Kinesis Data Streams provisionado, NAT Gateway, Managed Flink, QuickSight, EC2, RDS, VPC endpoints pagos, KMS CMK.
-- Glue jobs: Glue 5.0, G.1X, **2 workers**, timeout **10 min**, max retries **0**.
+- Glue jobs: **Glue 6.0**, G.1X, **2 workers**, timeout **10 min**, max retries **0**. Tabelas Iceberg sempre com `format-version = 2` (o Athena não lê Iceberg v3).
 - Athena: workgroup com limite de **1 GB escaneado por query**.
 - Todo recurso com as tags `project=aws-data-pipeline` e `owner=gabriel`. O inventário é o Tag Editor.
 - CloudWatch Logs com retenção de 7 dias.
