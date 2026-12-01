@@ -75,15 +75,15 @@ Em **todo** bloco: guia no console → validação → commit (Conventional Comm
 
 ### Bloco 0 — Conta, acesso e repositório (US$ 0)
 - [ ] Root com MFA; nunca usar root no dia a dia.
-- [ ] **Usuário IAM administrador com MFA** (`gabriel-admin`, no grupo `admins` com `AdministratorAccess`), usado no dia a dia. **Não usamos o IAM Identity Center:** ele exige uma AWS Organization, e entrar numa Organization tira a conta do *Free plan* automaticamente, fazendo perder os créditos.
+- [x] **Usuário IAM administrador com MFA** (`gabriel-admin`, no grupo `admins` com `AdministratorAccess`), usado no dia a dia. **Não usamos o IAM Identity Center:** ele exige uma AWS Organization, e entrar numa Organization tira a conta do *Free plan* automaticamente, fazendo perder os créditos.
 - [x] Plano da conta: **Free plan**, com ~US$ 100 em créditos. O Free plan vence em 6 meses; a conta fecha se não for atualizada para Paid.
-- [ ] Billing preferences: alertas de Free Tier/créditos por e-mail.
-- [ ] Abrir o CloudShell e rodar `aws sts get-caller-identity`.
-- [ ] Repositório: você cria pelo site do GitHub; eu faço `git init`, `.gitignore` (antes do 1º commit), estrutura, README honesto e o primeiro push.
+- [x] Abrir o CloudShell e rodar `aws sts get-caller-identity`.
+- [x] Repositório: você cria pelo site do GitHub; eu faço `git init`, `.gitignore` (antes do 1º commit), estrutura, README honesto e o primeiro push.
 - **Pronto quando:** `aws sts get-caller-identity` no CloudShell mostra `user/gabriel-admin` (não o root) e o repositório existe.
 
 ### Bloco 1 — Guardrails (< US$ 0,05)
 - [ ] Billing → Budgets: US$ 15/mês, alertas em US$ 5, 10 e 15, **sem contar créditos**.
+- [ ] Billing preferences: alertas de Free Tier/créditos por e-mail.
 - [ ] S3: os dois buckets (Block Public Access ligado, SSE-S3, tags), lifecycle de 7 dias em `athena-results/`.
 - [ ] Athena: workgroup `aws-data-pipeline` com limite de 1 GB por query e local de resultados forçado.
 - [ ] Glue: databases `db_raw`, `db_silver`, `db_gold`.

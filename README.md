@@ -11,7 +11,7 @@ Pipeline de dados na AWS com ingestão batch e streaming de um e-commerce/pagame
 
 | Bloco | Tema | Status |
 |---|---|---|
-| 0 | Conta, acesso e repositório | em andamento |
+| 0 | Conta, acesso e repositório | ✅ concluído |
 | 1 | Guardrails (Budget, S3, Athena, Glue Catalog) | — |
 | 2 | Batch com ShadowTraffic no Fargate | — |
 | 3 | Lambda PTAX (API do Banco Central) | — |
