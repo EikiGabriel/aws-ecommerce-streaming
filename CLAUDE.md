@@ -37,7 +37,7 @@ Também é preparação para entrevista numa consultoria que usa Glue, Athena e 
 - Nunca commitar credenciais, `license.env`, `.env`, `*.tfstate*`, `.terraform/`, chaves. Use `*.example`.
 - `.gitignore` existe antes do primeiro commit. Rodar `gitleaks` antes de cada push.
 - IAM de menor privilégio: **uma role por Lambda, por Glue job e por task do ECS**.
-- ShadowTraffic (Fargate): task role só com `s3:PutObject` em `raw/*` (substitui o usuário IAM com chave, se aprovado); licença no Secrets Manager.
+- ShadowTraffic (Fargate): task role só com `s3:PutObject` em `raw/*` (aprovado: substitui o usuário IAM com chave); licença no Secrets Manager.
 - Lambda URL de streaming valida o token secreto do header (Secrets Manager).
 - Buckets com Block Public Access ligado e SSE-S3.
 - O Claude nunca digita senha, MFA ou chave em nenhuma tela.

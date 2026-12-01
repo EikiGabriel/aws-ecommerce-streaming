@@ -53,7 +53,7 @@
 | Formato de tabela | Apache Iceberg **v2** (Glue 6.0, parâmetro `--datalake-formats iceberg`, `format-version = 2`) | gap a cobrir; o Athena não lê Iceberg v3, padrão do Glue 6.0 |
 | Catálogo | Glue Data Catalog: `db_raw`, `db_silver`, `db_gold` | um database por camada |
 | ShadowTraffic | ECS Fargate (0,5 vCPU / 1 GB) na VPC default com IP público (sem NAT) | roda na AWS por centavos |
-| Credenciais do ShadowTraffic | **task role** só com `s3:PutObject` em `raw/*`; licença no Secrets Manager | substitui o usuário IAM com chave (**precisa do seu ok**) |
+| Credenciais do ShadowTraffic | **task role** só com `s3:PutObject` em `raw/*`; licença no Secrets Manager | substitui o usuário IAM com chave (**aprovado**; se a conexão `s3` do ShadowTraffic exigir chave explícita, volta o usuário IAM restrito a `raw/*`) |
 | Lógica de transformação | funções puras em `glue_jobs/lib/`, testadas no CI | testável sem AWS |
 | Incremental da silver | Glue Job Bookmarks + `MERGE INTO` por chave | equivalente ao checkpoint do Auto Loader |
 | Eventos atrasados | MERGE pela chave usando `event_time` | a partição do Firehose é por hora de chegada |
