@@ -22,8 +22,8 @@ Também é preparação para entrevista numa consultoria que usa Glue, Athena e 
 - **Nada é processado no computador local** (sem Docker, WSL ou Spark local). Localmente só existem `git` e `gitleaks`. Testes e lint rodam no GitHub Actions.
 
 ## Regras de custo (obrigatórias)
-- Meta: **por volta de US$ 5**. Teto: **US$ 15**. A conta tem ~US$ 200 em créditos, mas trate tudo como cobrado e acompanhe o custo bruto (Budget sem créditos).
-- Região: `us-east-1`. Lembre o usuário de conferir o seletor de região.
+- Meta: **por volta de US$ 5**. Teto: **US$ 15**. A conta está no Free plan com ~US$ 100 em créditos, mas trate tudo como cobrado e acompanhe o custo bruto (Budget sem créditos).
+- Região: `sa-east-1` (São Paulo). Lembre o usuário de conferir o seletor de região.
 - **Antes de cada recurso cobrável:** diga o custo estimado e espere o "ok" (no Bloco 8, o mesmo vale para `terraform apply`).
 - Proibido sem aprovação explícita: MWAA, Redshift, EMR, MSK, Kinesis Data Streams provisionado, NAT Gateway, Managed Flink, QuickSight, EC2, RDS, VPC endpoints pagos, KMS CMK.
 - Glue jobs: Glue 5.0, G.1X, **2 workers**, timeout **10 min**, max retries **0**.
@@ -33,7 +33,7 @@ Também é preparação para entrevista numa consultoria que usa Glue, Athena e 
 - Ao final de cada sessão: perguntar se desligamos e apagamos o que custa.
 
 ## Regras de segurança (obrigatórias)
-- Nunca usar o root no dia a dia: acesso via IAM Identity Center.
+- Nunca usar o root no dia a dia: acesso pelo usuário IAM `gabriel-admin` com MFA. Sem IAM Identity Center/Organizations (tiraria a conta do Free plan e perderia os créditos).
 - Nunca commitar credenciais, `license.env`, `.env`, `*.tfstate*`, `.terraform/`, chaves. Use `*.example`.
 - `.gitignore` existe antes do primeiro commit. Rodar `gitleaks` antes de cada push.
 - IAM de menor privilégio: **uma role por Lambda, por Glue job e por task do ECS**.

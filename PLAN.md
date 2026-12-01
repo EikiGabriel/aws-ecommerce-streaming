@@ -48,7 +48,7 @@
 
 | Tema | Decisão | Por quê |
 |---|---|---|
-| Região | `us-east-1` (confira o seletor no canto superior direito **sempre**) | o erro mais comum no console é criar recurso na região errada |
+| Região | `sa-east-1` — São Paulo (confira o seletor no canto superior direito **sempre**) | o erro mais comum no console é criar recurso na região errada |
 | Buckets | `aws-data-pipeline-data-<account_id>` (prefixos `raw/`, `silver/`, `gold/`, `quarantine/`, `dq_results/`, `_state/`) e `aws-data-pipeline-athena-<account_id>` | nomes únicos sem dados pessoais |
 | Formato de tabela | Apache Iceberg (Glue 5.0, parâmetro `--datalake-formats iceberg`) | gap a cobrir |
 | Catálogo | Glue Data Catalog: `db_raw`, `db_silver`, `db_gold` | um database por camada |
@@ -75,12 +75,12 @@ Em **todo** bloco: guia no console → validação → commit (Conventional Comm
 
 ### Bloco 0 — Conta, acesso e repositório (US$ 0)
 - [ ] Root com MFA; nunca usar root no dia a dia.
-- [ ] **IAM Identity Center**: criar seu usuário com permission set de administrador e entrar pelo portal de acesso. É o equivalente a ter um usuário no Entra ID em vez de usar a conta de cobrança.
-- [ ] Conferir o plano da conta (Free ou Paid) e os créditos (Billing → Credits).
+- [ ] **Usuário IAM administrador com MFA** (`gabriel-admin`, no grupo `admins` com `AdministratorAccess`), usado no dia a dia. **Não usamos o IAM Identity Center:** ele exige uma AWS Organization, e entrar numa Organization tira a conta do *Free plan* automaticamente, fazendo perder os créditos.
+- [x] Plano da conta: **Free plan**, com ~US$ 100 em créditos. O Free plan vence em 6 meses; a conta fecha se não for atualizada para Paid.
 - [ ] Billing preferences: alertas de Free Tier/créditos por e-mail.
 - [ ] Abrir o CloudShell e rodar `aws sts get-caller-identity`.
 - [ ] Repositório: você cria pelo site do GitHub; eu faço `git init`, `.gitignore` (antes do 1º commit), estrutura, README honesto e o primeiro push.
-- **Pronto quando:** `aws sts get-caller-identity` no CloudShell mostra o seu usuário do Identity Center (não o root) e o repositório existe.
+- **Pronto quando:** `aws sts get-caller-identity` no CloudShell mostra `user/gabriel-admin` (não o root) e o repositório existe.
 
 ### Bloco 1 — Guardrails (< US$ 0,05)
 - [ ] Billing → Budgets: US$ 15/mês, alertas em US$ 5, 10 e 15, **sem contar créditos**.
@@ -142,14 +142,28 @@ Em **todo** bloco: guia no console → validação → commit (Conventional Comm
 
 | Item | Estimativa |
 |---|---|
-| Glue ETL (US$ 0,44/DPU-hora, 2 DPU, mínimo de 1 min) | US$ 2–3,50 |
-| ECS Fargate (ShadowTraffic) | < US$ 0,20 |
-| S3, Athena, Firehose, ECR | < US$ 0,35 |
-| Secrets Manager (2 segredos, proporcional) | < US$ 0,80 |
-| Lambda, Step Functions, Scheduler, SNS, CloudWatch, CloudShell | < US$ 0,20 |
-| **Total previsto** | **~US$ 3,50–5,00** |
+Região `sa-east-1` (São Paulo), que é mais cara que a `us-east-1` (preços da AWS Price List, 01/12/2026):
 
-**Meta:** por volta de US$ 5. **Teto:** US$ 15. A conta tem ~US$ 200 em créditos, mas acompanhamos o custo bruto.
+| Serviço | us-east-1 | sa-east-1 | Diferença |
+|---|---|---|---|
+| Glue 5.0 (DPU-hora) | US$ 0,44 | US$ 0,69 | +57% |
+| **Glue 6.0 (DPU-hora)** | US$ 0,308 | **US$ 0,483** | +57% (mas 30% abaixo do 5.0) |
+| Athena (TB escaneado) | US$ 5 | US$ 9 | +80% (irrelevante: mínimo de 10 MB por query) |
+| Fargate (vCPU-hora / GB-hora) | US$ 0,0405 / 0,0044 | US$ 0,0696 / 0,0076 | +72% |
+| S3 Standard (GB-mês) | US$ 0,023 | US$ 0,0405 | +76% (volume ínfimo) |
+| Firehose (GB ingerido) | US$ 0,029 | US$ 0,058 | +100% (volume ínfimo) |
+| Secrets Manager (segredo-mês) | US$ 0,40 | US$ 0,40 | igual |
+
+| Item | Estimativa em sa-east-1 |
+|---|---|
+| Glue ETL (~60 execuções de ~2 min, 2 DPU) | US$ 2–3 com Glue 6.0 · US$ 2,80–4,50 com Glue 5.0 |
+| ECS Fargate (ShadowTraffic) | < US$ 0,35 |
+| S3, Athena, Firehose, ECR | < US$ 0,60 |
+| Secrets Manager (2 segredos, proporcional) | < US$ 0,80 |
+| Lambda, Step Functions, Scheduler, SNS, CloudWatch, CloudShell | < US$ 0,30 |
+| **Total previsto** | **~US$ 4–5 (Glue 6.0)** ou **~US$ 5–6,50 (Glue 5.0)** |
+
+**Meta:** por volta de US$ 5. **Teto:** US$ 15. A conta tem ~US$ 100 em créditos (Free plan), mas acompanhamos o custo bruto.
 
 **Riscos de custo específicos do console:** recurso esquecido (sem Terraform até o Bloco 8, o inventário é o Tag Editor), região errada, log group sem retenção, job do Glue criado com o padrão de 10 workers e 48 h de timeout. Em cada guia eu destaco os campos cujo padrão é caro.
 
@@ -159,4 +173,6 @@ Em **todo** bloco: guia no console → validação → commit (Conventional Comm
 - A interface do console muda com frequência; se a sua tela não bater com a minha descrição, me mande print ou use o navegador integrado.
 - Confirmar na documentação do ShadowTraffic como passar a config ao container e os limites da licença (Bloco 2). Se precisar de imagem própria, o build também será na nuvem (CodeBuild ou GitHub Actions).
 - Regras de permissão de Lambda Function URL públicas mudaram recentemente; confirmar no Bloco 6.
+- **Glue Data Quality em sa-east-1 não confirmado** em documentação. Conferir no Bloco 4 (menu *Data Quality* no console do Glue). Plano B: regras de qualidade em PySpark puro (funções testáveis), gravando os resultados no mesmo formato.
+- **Free plan:** não entrar em AWS Organizations nem Control Tower (a conta vira Paid na hora e perde os créditos). Alguns serviços ficam bloqueados no Free plan (ex.: Marketplace, Savings Plans); se algum do projeto aparecer bloqueado, paramos e decidimos.
 - E-mails de alerta (Budget e SNS) precisam ser confirmados por você na caixa de entrada.

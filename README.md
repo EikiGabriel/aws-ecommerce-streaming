@@ -38,7 +38,7 @@ Os recursos foram criados **manualmente pelo console da AWS** (o passo a passo d
 
 ## Custos
 
-Meta de ~US$ 5 no projeto inteiro (teto de US$ 15), na região `us-east-1`. Detalhes em `docs/custos.md` (no fim do projeto).
+Meta de ~US$ 5 no projeto inteiro (teto de US$ 15), na região `sa-east-1`. Detalhes em `docs/custos.md` (no fim do projeto).
 
 ## Aprendizado
 
