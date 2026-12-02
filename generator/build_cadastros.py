@@ -73,7 +73,9 @@ clientes = {
         "updated_at": agora_iso(),
     },
     "localConfigs": {
-        "maxEvents": {"_gen": "uniformDistribution", "bounds": [1, 4], "decimals": 0},
+        # oneOf explícito: com uniformDistribution + decimals 0 o limite superior nunca saía
+        # (no teste, [1, 4] gerou no máximo 3 versões)
+        "maxEvents": {"_gen": "oneOf", "choices": [1, 2, 3, 4]},
         "throttleMs": {"_gen": "uniformDistribution", "bounds": [3000, 15000], "decimals": 0},
         # 5% dos eventos saem duplicados
         "repeat": {"rate": 0.05, "times": 1},
@@ -105,7 +107,7 @@ produtos = {
         "updated_at": agora_iso(),
     },
     "localConfigs": {
-        "maxEvents": {"_gen": "uniformDistribution", "bounds": [1, 3], "decimals": 0},
+        "maxEvents": {"_gen": "oneOf", "choices": [1, 2, 3]},
         "throttleMs": {"_gen": "uniformDistribution", "bounds": [3000, 15000], "decimals": 0},
         "repeat": {"rate": 0.05, "times": 1},
     },

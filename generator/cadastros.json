@@ -361,12 +361,13 @@
       },
       "localConfigs": {
         "maxEvents": {
-          "_gen": "uniformDistribution",
-          "bounds": [
+          "_gen": "oneOf",
+          "choices": [
             1,
+            2,
+            3,
             4
-          ],
-          "decimals": 0
+          ]
         },
         "throttleMs": {
           "_gen": "uniformDistribution",
@@ -512,12 +513,12 @@
       },
       "localConfigs": {
         "maxEvents": {
-          "_gen": "uniformDistribution",
-          "bounds": [
+          "_gen": "oneOf",
+          "choices": [
             1,
+            2,
             3
-          ],
-          "decimals": 0
+          ]
         },
         "throttleMs": {
           "_gen": "uniformDistribution",
