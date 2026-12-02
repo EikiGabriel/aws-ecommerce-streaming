@@ -1,0 +1,546 @@
+{
+  "generators": [
+    {
+      "name": "clientes",
+      "connection": "s3",
+      "bucket": {
+        "_gen": "env",
+        "var": "BUCKET_NAME"
+      },
+      "bucketConfigs": {
+        "keyPrefix": "raw/clientes/clientes",
+        "format": "jsonl"
+      },
+      "fork": {
+        "key": [
+          "CLI-00001",
+          "CLI-00002",
+          "CLI-00003",
+          "CLI-00004",
+          "CLI-00005",
+          "CLI-00006",
+          "CLI-00007",
+          "CLI-00008",
+          "CLI-00009",
+          "CLI-00010",
+          "CLI-00011",
+          "CLI-00012",
+          "CLI-00013",
+          "CLI-00014",
+          "CLI-00015",
+          "CLI-00016",
+          "CLI-00017",
+          "CLI-00018",
+          "CLI-00019",
+          "CLI-00020",
+          "CLI-00021",
+          "CLI-00022",
+          "CLI-00023",
+          "CLI-00024",
+          "CLI-00025",
+          "CLI-00026",
+          "CLI-00027",
+          "CLI-00028",
+          "CLI-00029",
+          "CLI-00030",
+          "CLI-00031",
+          "CLI-00032",
+          "CLI-00033",
+          "CLI-00034",
+          "CLI-00035",
+          "CLI-00036",
+          "CLI-00037",
+          "CLI-00038",
+          "CLI-00039",
+          "CLI-00040",
+          "CLI-00041",
+          "CLI-00042",
+          "CLI-00043",
+          "CLI-00044",
+          "CLI-00045",
+          "CLI-00046",
+          "CLI-00047",
+          "CLI-00048",
+          "CLI-00049",
+          "CLI-00050",
+          "CLI-00051",
+          "CLI-00052",
+          "CLI-00053",
+          "CLI-00054",
+          "CLI-00055",
+          "CLI-00056",
+          "CLI-00057",
+          "CLI-00058",
+          "CLI-00059",
+          "CLI-00060",
+          "CLI-00061",
+          "CLI-00062",
+          "CLI-00063",
+          "CLI-00064",
+          "CLI-00065",
+          "CLI-00066",
+          "CLI-00067",
+          "CLI-00068",
+          "CLI-00069",
+          "CLI-00070",
+          "CLI-00071",
+          "CLI-00072",
+          "CLI-00073",
+          "CLI-00074",
+          "CLI-00075",
+          "CLI-00076",
+          "CLI-00077",
+          "CLI-00078",
+          "CLI-00079",
+          "CLI-00080",
+          "CLI-00081",
+          "CLI-00082",
+          "CLI-00083",
+          "CLI-00084",
+          "CLI-00085",
+          "CLI-00086",
+          "CLI-00087",
+          "CLI-00088",
+          "CLI-00089",
+          "CLI-00090",
+          "CLI-00091",
+          "CLI-00092",
+          "CLI-00093",
+          "CLI-00094",
+          "CLI-00095",
+          "CLI-00096",
+          "CLI-00097",
+          "CLI-00098",
+          "CLI-00099",
+          "CLI-00100",
+          "CLI-00101",
+          "CLI-00102",
+          "CLI-00103",
+          "CLI-00104",
+          "CLI-00105",
+          "CLI-00106",
+          "CLI-00107",
+          "CLI-00108",
+          "CLI-00109",
+          "CLI-00110",
+          "CLI-00111",
+          "CLI-00112",
+          "CLI-00113",
+          "CLI-00114",
+          "CLI-00115",
+          "CLI-00116",
+          "CLI-00117",
+          "CLI-00118",
+          "CLI-00119",
+          "CLI-00120",
+          "CLI-00121",
+          "CLI-00122",
+          "CLI-00123",
+          "CLI-00124",
+          "CLI-00125",
+          "CLI-00126",
+          "CLI-00127",
+          "CLI-00128",
+          "CLI-00129",
+          "CLI-00130",
+          "CLI-00131",
+          "CLI-00132",
+          "CLI-00133",
+          "CLI-00134",
+          "CLI-00135",
+          "CLI-00136",
+          "CLI-00137",
+          "CLI-00138",
+          "CLI-00139",
+          "CLI-00140",
+          "CLI-00141",
+          "CLI-00142",
+          "CLI-00143",
+          "CLI-00144",
+          "CLI-00145",
+          "CLI-00146",
+          "CLI-00147",
+          "CLI-00148",
+          "CLI-00149",
+          "CLI-00150",
+          "CLI-00151",
+          "CLI-00152",
+          "CLI-00153",
+          "CLI-00154",
+          "CLI-00155",
+          "CLI-00156",
+          "CLI-00157",
+          "CLI-00158",
+          "CLI-00159",
+          "CLI-00160",
+          "CLI-00161",
+          "CLI-00162",
+          "CLI-00163",
+          "CLI-00164",
+          "CLI-00165",
+          "CLI-00166",
+          "CLI-00167",
+          "CLI-00168",
+          "CLI-00169",
+          "CLI-00170",
+          "CLI-00171",
+          "CLI-00172",
+          "CLI-00173",
+          "CLI-00174",
+          "CLI-00175",
+          "CLI-00176",
+          "CLI-00177",
+          "CLI-00178",
+          "CLI-00179",
+          "CLI-00180",
+          "CLI-00181",
+          "CLI-00182",
+          "CLI-00183",
+          "CLI-00184",
+          "CLI-00185",
+          "CLI-00186",
+          "CLI-00187",
+          "CLI-00188",
+          "CLI-00189",
+          "CLI-00190",
+          "CLI-00191",
+          "CLI-00192",
+          "CLI-00193",
+          "CLI-00194",
+          "CLI-00195",
+          "CLI-00196",
+          "CLI-00197",
+          "CLI-00198",
+          "CLI-00199",
+          "CLI-00200"
+        ]
+      },
+      "varsOnce": {
+        "nome": {
+          "_gen": "string",
+          "expr": "#{Name.fullName}"
+        },
+        "cpf": {
+          "_gen": "string",
+          "expr": "#{Number.digits '11'}"
+        },
+        "data_nascimento": {
+          "_gen": "string",
+          "expr": "#{Date.birthday '18','80','yyyy-MM-dd'}"
+        }
+      },
+      "vars": {
+        "local": {
+          "_gen": "weightedOneOf",
+          "choices": [
+            {
+              "weight": 97,
+              "value": {
+                "_gen": "oneOf",
+                "choices": [
+                  {
+                    "cidade": "São Paulo",
+                    "uf": "SP"
+                  },
+                  {
+                    "cidade": "Campinas",
+                    "uf": "SP"
+                  },
+                  {
+                    "cidade": "Rio de Janeiro",
+                    "uf": "RJ"
+                  },
+                  {
+                    "cidade": "Belo Horizonte",
+                    "uf": "MG"
+                  },
+                  {
+                    "cidade": "Curitiba",
+                    "uf": "PR"
+                  },
+                  {
+                    "cidade": "Porto Alegre",
+                    "uf": "RS"
+                  },
+                  {
+                    "cidade": "Salvador",
+                    "uf": "BA"
+                  },
+                  {
+                    "cidade": "Recife",
+                    "uf": "PE"
+                  },
+                  {
+                    "cidade": "Fortaleza",
+                    "uf": "CE"
+                  },
+                  {
+                    "cidade": "Brasília",
+                    "uf": "DF"
+                  }
+                ]
+              }
+            },
+            {
+              "weight": 3,
+              "value": {
+                "cidade": "Cidade Desconhecida",
+                "uf": "XX"
+              }
+            }
+          ]
+        }
+      },
+      "data": {
+        "cliente_id": {
+          "_gen": "var",
+          "var": "forkKey"
+        },
+        "nome": {
+          "_gen": "var",
+          "var": "nome"
+        },
+        "cpf": {
+          "_gen": "var",
+          "var": "cpf"
+        },
+        "data_nascimento": {
+          "_gen": "var",
+          "var": "data_nascimento"
+        },
+        "email": {
+          "_gen": "string",
+          "expr": "#{Internet.emailAddress}",
+          "null": {
+            "rate": 0.03
+          }
+        },
+        "cidade": {
+          "_gen": "var",
+          "var": "local",
+          "path": [
+            "cidade"
+          ]
+        },
+        "uf": {
+          "_gen": "var",
+          "var": "local",
+          "path": [
+            "uf"
+          ]
+        },
+        "segmento": {
+          "_gen": "weightedOneOf",
+          "choices": [
+            {
+              "weight": 60,
+              "value": "bronze"
+            },
+            {
+              "weight": 30,
+              "value": "prata"
+            },
+            {
+              "weight": 10,
+              "value": "ouro"
+            }
+          ]
+        },
+        "renda_mensal": {
+          "_gen": "normalDistribution",
+          "mean": 6000,
+          "sd": 2500,
+          "decimals": 2
+        },
+        "updated_at": {
+          "_gen": "formatDateTime",
+          "ms": {
+            "_gen": "now"
+          }
+        }
+      },
+      "localConfigs": {
+        "maxEvents": {
+          "_gen": "uniformDistribution",
+          "bounds": [
+            1,
+            4
+          ],
+          "decimals": 0
+        },
+        "throttleMs": {
+          "_gen": "uniformDistribution",
+          "bounds": [
+            3000,
+            15000
+          ],
+          "decimals": 0
+        },
+        "repeat": {
+          "rate": 0.05,
+          "times": 1
+        }
+      }
+    },
+    {
+      "name": "produtos",
+      "connection": "s3",
+      "bucket": {
+        "_gen": "env",
+        "var": "BUCKET_NAME"
+      },
+      "bucketConfigs": {
+        "keyPrefix": "raw/produtos/produtos",
+        "format": "jsonl"
+      },
+      "fork": {
+        "key": [
+          "PRD-0001",
+          "PRD-0002",
+          "PRD-0003",
+          "PRD-0004",
+          "PRD-0005",
+          "PRD-0006",
+          "PRD-0007",
+          "PRD-0008",
+          "PRD-0009",
+          "PRD-0010",
+          "PRD-0011",
+          "PRD-0012",
+          "PRD-0013",
+          "PRD-0014",
+          "PRD-0015",
+          "PRD-0016",
+          "PRD-0017",
+          "PRD-0018",
+          "PRD-0019",
+          "PRD-0020",
+          "PRD-0021",
+          "PRD-0022",
+          "PRD-0023",
+          "PRD-0024",
+          "PRD-0025",
+          "PRD-0026",
+          "PRD-0027",
+          "PRD-0028",
+          "PRD-0029",
+          "PRD-0030",
+          "PRD-0031",
+          "PRD-0032",
+          "PRD-0033",
+          "PRD-0034",
+          "PRD-0035",
+          "PRD-0036",
+          "PRD-0037",
+          "PRD-0038",
+          "PRD-0039",
+          "PRD-0040",
+          "PRD-0041",
+          "PRD-0042",
+          "PRD-0043",
+          "PRD-0044",
+          "PRD-0045",
+          "PRD-0046",
+          "PRD-0047",
+          "PRD-0048",
+          "PRD-0049",
+          "PRD-0050"
+        ]
+      },
+      "varsOnce": {
+        "nome": {
+          "_gen": "string",
+          "expr": "#{Commerce.productName}"
+        },
+        "categoria": {
+          "_gen": "string",
+          "expr": "#{Commerce.department}"
+        }
+      },
+      "data": {
+        "produto_id": {
+          "_gen": "var",
+          "var": "forkKey"
+        },
+        "nome": {
+          "_gen": "var",
+          "var": "nome"
+        },
+        "categoria": {
+          "_gen": "var",
+          "var": "categoria"
+        },
+        "preco": {
+          "_gen": "weightedOneOf",
+          "choices": [
+            {
+              "weight": 97,
+              "value": {
+                "_gen": "uniformDistribution",
+                "bounds": [
+                  10,
+                  2000
+                ],
+                "decimals": 2
+              }
+            },
+            {
+              "weight": 3,
+              "value": -1.0
+            }
+          ]
+        },
+        "ativo": {
+          "_gen": "weightedOneOf",
+          "choices": [
+            {
+              "weight": 95,
+              "value": true
+            },
+            {
+              "weight": 5,
+              "value": false
+            }
+          ]
+        },
+        "updated_at": {
+          "_gen": "formatDateTime",
+          "ms": {
+            "_gen": "now"
+          }
+        }
+      },
+      "localConfigs": {
+        "maxEvents": {
+          "_gen": "uniformDistribution",
+          "bounds": [
+            1,
+            3
+          ],
+          "decimals": 0
+        },
+        "throttleMs": {
+          "_gen": "uniformDistribution",
+          "bounds": [
+            3000,
+            15000
+          ],
+          "decimals": 0
+        },
+        "repeat": {
+          "rate": 0.05,
+          "times": 1
+        }
+      }
+    }
+  ],
+  "connections": {
+    "s3": {
+      "kind": "s3",
+      "batchConfigs": {
+        "lingerMs": 15000,
+        "batchElements": 500
+      }
+    }
+  }
+}
