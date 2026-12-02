@@ -40,7 +40,7 @@ Nome da conta → **Account** → **IAM user and role access to Billing informat
 | Tipo de acesso | *I want to create an IAM user* |
 | Console password | *Custom password* |
 | Permissions options | *Add user to group* → `admins` |
-| Tags | `project=aws-data-pipeline`, `owner=gabriel` |
+| Tags | `project=aws-ecommerce-streaming`, `owner=gabriel` |
 
 Guardar o **Console sign-in URL** (`https://<account-id>.signin.aws.amazon.com/console`). Ele **não** vai para o repositório.
 

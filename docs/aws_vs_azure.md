@@ -54,3 +54,30 @@ Para cada par: **o que é igual**, **o que muda** e **quando escolher cada um**.
 ### Free plan ≈ conta gratuita do Azure com crédito
 - **Igual:** créditos iniciais e prazo de validade.
 - **Muda:** no Free plan da AWS, alguns serviços ficam bloqueados e **entrar numa Organization converte a conta para Paid** e encerra os créditos.
+
+## Bloco 1 — Guardrails
+
+### AWS Budgets ≈ Budgets do Cost Management
+- **Igual:** limite mensal, alertas por valor ou percentual, sobre o real e o previsto.
+- **Muda:** é preciso **excluir créditos** explicitamente (senão o custo aparece zerado). Os dados atualizam algumas vezes por dia: é **alarme, não freio**. Para agir automaticamente existem as *budget actions* (aplicar uma policy IAM/SCP, parar EC2/RDS), parecidas com action groups chamando automação.
+- **Quando escolher:** sempre, como primeira coisa numa conta nova. O freio de verdade está nos limites de cada serviço (Athena por query, workers/timeout do Glue).
+
+### S3 ≈ ADLS Gen2 / Blob Storage
+- **Igual:** armazenamento de objetos barato e durável, lifecycle, criptografia por padrão, bloqueio de acesso público.
+- **Muda:** **não existe o nível "storage account"**: cada bucket tem a própria região, criptografia, lifecycle e política. O S3 é **plano** (sem hierarchical namespace): "pastas" são prefixos, rename é cópia + exclusão e não é atômico. Por isso, num lake no S3, o formato de tabela (Iceberg) é obrigatório na prática, já que o commit acontece no catálogo. Permissão por prefixo via IAM/bucket policy em vez de ACL por diretório; *presigned URL* ≈ SAS; não há *account key*.
+- **Novidade:** *account regional namespace* (2026), em que o nome do bucket fica reservado à conta (`...-<account-id>-<região>-an`). Não há equivalente no Azure.
+- **Quando escolher:** um bucket com prefixos por camada para projetos pequenos; buckets separados quando cada camada tem dono, retenção ou chave KMS diferentes.
+
+### Athena ≈ Synapse serverless SQL pool / Databricks SQL serverless
+- **Igual:** SQL sobre arquivos no lake, sem cluster, cobrado por volume escaneado (Synapse serverless: US$ 5/TB; Athena sa-east-1: US$ 9/TB, mínimo de 10 MB por consulta).
+- **Muda:** o **workgroup** concentra a governança: local dos resultados, criptografia, **limite por consulta (cancela a query)** e obrigatoriedade dessas regras. O Synapse serverless limita por dia/semana/mês; o Athena limita por consulta e alerta por período (via SNS).
+- **Quando escolher:** consultas ad hoc e analíticas sobre Iceberg/Parquet; para dashboards de alta concorrência e baixa latência, um warehouse (Redshift ou Databricks SQL).
+
+### Glue Data Catalog ≈ Unity Catalog (sem a governança) / Hive Metastore
+- **Igual:** guarda os metadados (schema, localização, partições); vários motores (Athena, Glue, EMR, Redshift Spectrum) enxergam as mesmas tabelas. Database ≈ schema; `LOCATION` ≈ `MANAGED LOCATION`.
+- **Muda:** só dois níveis visíveis no dia a dia (`database.table`, dentro do catálogo `AwsDataCatalog`). Permissões vêm do IAM ou do **Lake Formation**, não de `GRANT`. Para Iceberg, o catálogo guarda o ponteiro para o `metadata.json` atual. Databases não aceitam tags.
+- **Quando escolher:** é o catálogo padrão de qualquer lake na AWS. Lake Formation entra quando há permissão por coluna/linha ou compartilhamento entre contas.
+
+### Tag Editor / Resource Groups ≈ Azure Resource Graph + tags
+- **Igual:** busca de recursos por tag em várias regiões; base para inventário e rateio de custo.
+- **Muda:** na AWS não há resource group como contêiner obrigatório: o "grupo" é uma **consulta salva por tag**. Apagar o grupo não apaga os recursos (no Azure, apagar o RG apaga tudo). Por isso o teardown aqui é recurso a recurso (ou via Terraform).

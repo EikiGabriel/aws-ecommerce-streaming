@@ -11,7 +11,7 @@
 **Você cria os recursos pelo console da AWS; eu guio.** Para cada recurso:
 1. Explico o que é e o equivalente no Azure/Databricks.
 2. Digo o custo estimado antes de você clicar em "Create".
-3. Passo o caminho exato (menu → tela → campo → valor), incluindo as **tags** `project=aws-data-pipeline` e `owner=gabriel`.
+3. Passo o caminho exato (menu → tela → campo → valor), incluindo as **tags** `project=aws-ecommerce-streaming` e `owner=gabriel`.
 4. Mostro onde ver o recurso depois (console, métricas, logs).
 5. Validamos juntos (no console ou no **CloudShell**, o terminal Linux do próprio console).
 6. Registro o passo a passo em `docs/console/bloco-N.md`, que vira um runbook do portfólio.
@@ -49,7 +49,7 @@
 | Tema | Decisão | Por quê |
 |---|---|---|
 | Região | `sa-east-1` — São Paulo (confira o seletor no canto superior direito **sempre**) | o erro mais comum no console é criar recurso na região errada |
-| Buckets | `aws-data-pipeline-data-<account_id>` (prefixos `raw/`, `silver/`, `gold/`, `quarantine/`, `dq_results/`, `_state/`) e `aws-data-pipeline-athena-<account_id>` | nomes únicos sem dados pessoais |
+| Buckets | `aws-data-pipeline-data-<account-id>-sa-east-1-an` (prefixos `raw/`, `silver/`, `gold/`, `quarantine/`, `dq_results/`, `_state/`) e `aws-data-pipeline-athena-<account-id>-sa-east-1-an`, no **account regional namespace** | o nome fica reservado à conta (ninguém recria um bucket apagado); grátis |
 | Formato de tabela | Apache Iceberg **v2** (Glue 6.0, parâmetro `--datalake-formats iceberg`, `format-version = 2`) | gap a cobrir; o Athena não lê Iceberg v3, padrão do Glue 6.0 |
 | Catálogo | Glue Data Catalog: `db_raw`, `db_silver`, `db_gold` | um database por camada |
 | ShadowTraffic | ECS Fargate (0,5 vCPU / 1 GB) na VPC default com IP público (sem NAT) | roda na AWS por centavos |
@@ -71,7 +71,7 @@
 
 ## 4. Blocos
 
-Em **todo** bloco: guia no console → validação → commit (Conventional Commits) → `docs/console/bloco-N.md` → `docs/aws_vs_azure.md` → 2–3 perguntas em `docs/interview_notes.md` → o que aprendi + custo acumulado (Billing → Bills / Cost Explorer) → perguntar se desligamos e apagamos o que custa.
+Em **todo** bloco: guia no console → validação → commit (Conventional Commits) → `docs/console/bloco-N.md` → `docs/aws_vs_azure.md` → 2–3 perguntas em `docs/interview_notes.md` (só local, fora do git) → o que aprendi + custo acumulado (Billing → Bills / Cost Explorer) → perguntar se desligamos e apagamos o que custa.
 
 ### Bloco 0 — Conta, acesso e repositório (US$ 0)
 - [ ] Root com MFA; nunca usar root no dia a dia.
@@ -82,12 +82,12 @@ Em **todo** bloco: guia no console → validação → commit (Conventional Comm
 - **Pronto quando:** `aws sts get-caller-identity` no CloudShell mostra `user/gabriel-admin` (não o root) e o repositório existe.
 
 ### Bloco 1 — Guardrails (< US$ 0,05)
-- [ ] Billing → Budgets: US$ 15/mês, alertas em US$ 5, 10 e 15, **sem contar créditos**.
-- [ ] Billing preferences: alertas de Free Tier/créditos por e-mail.
-- [ ] S3: os dois buckets (Block Public Access ligado, SSE-S3, tags), lifecycle de 7 dias em `athena-results/`.
-- [ ] Athena: workgroup `aws-data-pipeline` com limite de 1 GB por query e local de resultados forçado.
-- [ ] Glue: databases `db_raw`, `db_silver`, `db_gold`.
-- [ ] Resource Groups & Tag Editor: busca por `project=aws-data-pipeline`, que vai ser o nosso "inventário".
+- [x] Billing → Budgets: US$ 15/mês, alertas em US$ 5, 10 e 15, **sem contar créditos**.
+- [x] Billing preferences: alertas de Free Tier/créditos por e-mail.
+- [x] S3: os dois buckets (Block Public Access ligado, SSE-S3, tags), lifecycle de 7 dias em `athena-results/`.
+- [x] Athena: workgroup `aws-data-pipeline` com limite de 1 GB por query e local de resultados forçado.
+- [x] Glue: databases `db_raw`, `db_silver`, `db_gold`.
+- [x] Resource Groups & Tag Editor: busca por `project=aws-ecommerce-streaming`, que vai ser o nosso "inventário".
 - **Pronto quando:** budget ativo e os recursos aparecem no Tag Editor.
 
 ### Bloco 2 — Batch com ShadowTraffic no Fargate (< US$ 0,20)

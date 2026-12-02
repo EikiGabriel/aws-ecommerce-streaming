@@ -61,3 +61,6 @@ desktop.ini
 
 # ---------- Claude Code (configuração local) ----------
 .claude/settings.local.json
+
+# ---------- Notas pessoais (não publicar) ----------
+docs/interview_notes.md

@@ -12,7 +12,7 @@ Pipeline de dados na AWS com ingestão batch e streaming de um e-commerce/pagame
 | Bloco | Tema | Status |
 |---|---|---|
 | 0 | Conta, acesso e repositório | ✅ concluído |
-| 1 | Guardrails (Budget, S3, Athena, Glue Catalog) | — |
+| 1 | Guardrails (Budget, S3, Athena, Glue Catalog) | ✅ concluído |
 | 2 | Batch com ShadowTraffic no Fargate | — |
 | 3 | Lambda PTAX (API do Banco Central) | — |
 | 4 | Silver (Glue + Iceberg + Data Quality) | — |
@@ -43,4 +43,3 @@ Meta de ~US$ 5 no projeto inteiro (teto de US$ 15), na região `sa-east-1`. Deta
 ## Aprendizado
 
 - [`docs/aws_vs_azure.md`](docs/aws_vs_azure.md): comparativo serviço a serviço com Azure/Databricks.
-- [`docs/interview_notes.md`](docs/interview_notes.md): perguntas e respostas de entrevista por bloco.
